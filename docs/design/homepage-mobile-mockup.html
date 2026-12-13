@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوقلي — نسخة الموبايل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#4F46E5;--primary-600:#4338CA;--primary-700:#3730A3;--primary-50:#EEF2FF;
+    --ink:#111827;--muted:#6B7280;--muted-2:#9CA3AF;--bg:#F7F8FC;--surface:#fff;
+    --border:#E6E9F0;--accent:#F59E0B;--success:#10B981;--danger:#EF4444;
+    --font:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:var(--font);color:var(--ink);
+    background:
+      radial-gradient(700px 500px at 50% 0%,#EEF2FF 0%,transparent 70%),
+      linear-gradient(160deg,#E9EDF7 0%,#DDE3F0 100%);
+    min-height:100vh;padding:38px 0 56px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .caption{text-align:center;margin:0 0 22px}
+  .caption b{display:block;font-size:16px;font-weight:900;color:#1E2440}
+  .caption span{font-size:11.5px;color:#6B7280;font-weight:600;letter-spacing:.4px}
+  .phone{
+    width:392px;margin:0 auto;background:#fff;border-radius:30px;padding:0;
+    box-shadow:0 30px 70px rgba(16,24,40,.22),0 0 0 1px rgba(255,255,255,.65);
+    position:relative;overflow:hidden;
+  }
+  .screen{
+    background:var(--bg);border-radius:30px;overflow:hidden;position:relative;
+  }
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+  button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
+  .icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .ic-sm{width:16px;height:16px}
+
+  /* status bar */
+  .status{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 22px 8px;font-family:"Inter",var(--font);font-size:13px;font-weight:700;
+  }
+  .status-icons{display:flex;align-items:center;gap:6px}
+  .status-icons svg{height:11px;width:auto;fill:currentColor;stroke:none}
+  .notch{
+    position:absolute;top:9px;left:50%;transform:translateX(-50%);
+    width:112px;height:26px;background:#0B0F1A;border-radius:0 0 16px 16px;z-index:5;
+  }
+
+  /* header */
+  .m-header{background:#fff;padding:12px 16px 12px;border-bottom:1px solid var(--border)}
+  .m-header-top{display:flex;align-items:center;justify-content:space-between}
+  .m-brand{display:flex;align-items:center;gap:8px}
+  .m-logo{
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(145deg,#6366F1,#4338CA);box-shadow:0 6px 14px rgba(79,70,229,.32)
+  }
+  .m-logo .icon{width:20px;height:20px}
+  .m-brand b{font-size:19px;font-weight:900;letter-spacing:-.3px;line-height:1}
+  .m-brand small{display:block;font-size:8.5px;letter-spacing:2px;color:var(--muted-2);font-weight:700;margin-top:2px}
+  .m-head-actions{display:flex;align-items:center;gap:6px}
+  .m-round{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:#F4F5FA;color:#374151;position:relative
+  }
+  .m-round .icon{width:19px;height:19px}
+  .m-cart{background:var(--primary-50);color:var(--primary-600)}
+  .m-badge{
+    position:absolute;top:-3px;inset-inline-start:-3px;min-width:17px;height:17px;padding:0 4px;
+    background:var(--danger);color:#fff;border-radius:9px;font-size:10px;font-weight:800;
+    display:grid;place-items:center;border:2px solid #fff;font-family:"Inter",var(--font)
+  }
+  .m-search{
+    margin-top:12px;display:flex;align-items:center;gap:9px;
+    background:#F4F5FA;border:1px solid var(--border);border-radius:12px;padding:0 12px;height:42px;
+  }
+  .m-search .icon{width:18px;height:18px;color:var(--muted)}
+  .m-search input{flex:1;min-width:0;border:0;outline:0;background:none;font-family:inherit;font-size:12.5px}
+  .m-search input::placeholder{color:#9AA1AE}
+  .m-filter{
+    width:30px;height:30px;border-radius:9px;background:var(--primary);color:#fff;
+    display:grid;place-items:center
+  }
+  .m-filter .icon{width:15px;height:15px;color:#fff}
+
+  /* hero */
+  .m-body{padding:14px 16px 0}
+  .m-hero{
+    position:relative;overflow:hidden;border-radius:22px;
+    background:
+      radial-gradient(260px 160px at 88% 10%,rgba(245,158,11,.22),transparent 60%),
+      linear-gradient(135deg,#EEF0FF 0%,#F3F1FF 55%,#FFF7ED 100%);
+    border:1px solid #E5E8FA;padding:20px 18px 18px;
+  }
+  .m-hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(79,70,229,.10) 1px,transparent 1px);
+    background-size:16px 16px;opacity:.4;pointer-events:none;
+  }
+  .m-hero-tag{
+    position:relative;z-index:2;display:inline-flex;align-items:center;gap:5px;
+    background:rgba(255,255,255,.8);border:1px solid #DDE2FB;color:var(--primary-700);
+    font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;margin-bottom:10px
+  }
+  .m-hero-tag .icon{width:12px;height:12px;color:var(--accent)}
+  .m-hero h1{
+    position:relative;z-index:2;margin:0 0 8px;font-size:23px;line-height:1.35;font-weight:900;letter-spacing:-.5px;color:#151A2D;
+  }
+  .m-hero h1 em{
+    font-style:normal;background:linear-gradient(120deg,#4F46E5,#7C3AED 60%,#DB2777);
+    -webkit-background-clip:text;background-clip:text;color:transparent
+  }
+  .m-hero p{position:relative;z-index:2;margin:0 0 14px;font-size:11.5px;color:#5B6472;max-width:210px;line-height:1.85}
+  .m-hero .cta{
+    position:relative;z-index:2;display:inline-flex;align-items:center;gap:7px;
+    background:linear-gradient(145deg,#6366F1,#4338CA);color:#fff;
+    font-size:12px;font-weight:700;padding:10px 16px;border-radius:11px;
+    box-shadow:0 8px 18px rgba(79,70,229,.3)
+  }
+  .m-hero .cta .icon{width:14px;height:14px}
+  .m-hero-img{
+    position:absolute;z-index:1;inset-inline-end:-18px;bottom:-8px;
+    width:150px;height:150px;border-radius:50%;overflow:hidden;
+    background:linear-gradient(145deg,#E0E7FF,#C7D2FE);
+    box-shadow:0 18px 30px rgba(49,46,129,.22);
+    border:5px solid rgba(255,255,255,.6);
+  }
+  .m-hero-img .fallback{position:absolute;inset:0;display:grid;place-items:center;color:#6366F1;opacity:.5}
+  .m-hero-img .fallback .icon{width:56px;height:56px}
+  .m-hero-img img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+  .m-hero-img img.loaded{opacity:1}
+  .m-disc{
+    position:absolute;z-index:3;top:12px;inset-inline-end:12px;
+    background:linear-gradient(145deg,#F97316,#EF4444);color:#fff;
+    font-size:10.5px;font-weight:900;padding:5px 9px;border-radius:8px;
+    box-shadow:0 6px 14px rgba(239,68,68,.3)
+  }
+
+  /* trust chips */
+  .m-trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .m-trust-item{
+    display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);
+    border-radius:11px;padding:9px 10px
+  }
+  .m-trust-item .icon{width:16px;height:16px;color:var(--primary-600);flex-shrink:0}
+  .m-trust-item b{font-size:10px;font-weight:700;line-height:1.35}
+  .m-trust-item small{display:block;font-size:9px;color:var(--muted-2);font-weight:500}
+
+  /* categories */
+  .m-sec-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 11px}
+  .m-sec-head h2{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.2px}
+  .m-sec-head a{font-size:10.5px;font-weight:700;color:var(--primary-600);display:flex;align-items:center;gap:3px}
+  .m-sec-head a .icon{width:12px;height:12px}
+  .m-cats{display:flex;gap:9px;overflow:hidden}
+  .m-cat{
+    flex:1;min-width:0;background:#fff;border:1px solid var(--border);border-radius:13px;
+    padding:11px 4px 9px;text-align:center
+  }
+  .m-cat span.ic{width:40px;height:40px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center}
+  .m-cat span.ic .icon{width:20px;height:20px}
+  .m-cat b{display:block;font-size:9.5px;font-weight:700;line-height:1.3}
+
+  /* product cards */
+  .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .m-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .m-media{position:relative;aspect-ratio:1/.95;display:grid;place-items:center;overflow:hidden}
+  .m-media .ph{position:absolute;width:46px;height:46px;opacity:.42}
+  .m-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+  .m-media img.loaded{opacity:1}
+  .m-badge{
+    position:absolute;top:7px;inset-inline-start:7px;z-index:2;
+    background:linear-gradient(145deg,#F97316,#EF4444);color:#fff;
+    font-size:9px;font-weight:800;padding:3px 6px;border-radius:6px
+  }
+  .m-badge.new{background:linear-gradient(145deg,#10B981,#059669)}
+  .m-fav{
+    position:absolute;top:6px;inset-inline-end:6px;z-index:2;width:26px;height:26px;border-radius:50%;
+    background:rgba(255,255,255,.92);color:#6B7280;display:grid;place-items:center;
+    box-shadow:0 2px 8px rgba(16,24,40,.14)
+  }
+  .m-fav .icon{width:13px;height:13px}
+  .m-info{padding:9px 10px 10px}
+  .m-vendor{font-size:8.5px;font-weight:700;color:var(--primary-600)}
+  .m-title{font-size:10.5px;font-weight:700;line-height:1.45;margin:2px 0 5px;min-height:30px}
+  .m-rate{display:flex;align-items:center;gap:3px;margin-bottom:6px}
+  .m-rate svg{width:9px;height:9px;fill:#F59E0B;stroke:none}
+  .m-rate small{font-size:8.5px;color:var(--muted-2)}
+  .m-price{display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .m-price b{font-size:11.5px;font-weight:900}
+  .m-price b span{font-size:8.5px;color:var(--muted);font-weight:700}
+  .m-price del{font-size:8.5px;color:var(--muted-2)}
+  .m-add{
+    width:24px;height:24px;border-radius:7px;background:var(--primary-50);color:var(--primary-600);
+    display:grid;place-items:center;flex-shrink:0
+  }
+  .m-add .icon{width:13px;height:13px}
+
+  /* deals */
+  .m-deals{display:flex;gap:9px;overflow:hidden}
+  .m-deal{
+    min-width:150px;flex:1;background:#fff;border:1px solid var(--border);border-radius:13px;overflow:hidden
+  }
+  .m-deal .m-media{aspect-ratio:1/.8}
+  .m-deal .m-info{padding:8px 9px}
+  .m-deal .m-title{min-height:0;margin-bottom:3px}
+  .m-count{
+    display:inline-flex;align-items:center;gap:4px;background:#FEF2F2;color:#DC2626;
+    font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:5px;margin-bottom:5px;direction:ltr
+  }
+
+  /* promo */
+  .m-promo{
+    margin-top:18px;position:relative;overflow:hidden;border-radius:18px;padding:17px 16px;color:#fff;
+    background:
+      radial-gradient(220px 120px at 88% 0%,rgba(245,158,11,.32),transparent 60%),
+      linear-gradient(120deg,#312E81,#4338CA 55%,#6D28D9);
+  }
+  .m-promo small{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);padding:3px 7px;border-radius:999px;margin-bottom:7px}
+  .m-promo small .icon{width:10px;height:10px}
+  .m-promo h3{margin:0 0 3px;font-size:15px;font-weight:900;line-height:1.4}
+  .m-promo h3 em{font-style:normal;color:#FDE68A}
+  .m-promo p{margin:0 0 10px;font-size:9.5px;color:#C7D2FE}
+  .m-promo a{
+    display:inline-flex;align-items:center;gap:5px;background:#fff;color:#3730A3;
+    font-size:10px;font-weight:800;padding:7px 11px;border-radius:8px
+  }
+  .m-promo a .icon{width:11px;height:11px}
+
+  /* newsletter mini */
+  .m-news{
+    margin-top:18px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;
+    display:flex;gap:10px;align-items:center
+  }
+  .m-news .ic{
+    width:40px;height:40px;border-radius:12px;flex-shrink:0;background:var(--primary-50);color:var(--primary-600);
+    display:grid;place-items:center
+  }
+  .m-news .ic .icon{width:19px;height:19px}
+  .m-news b{display:block;font-size:11.5px;font-weight:800}
+  .m-news small{font-size:9px;color:var(--muted)}
+  .m-news button{margin-inline-start:auto;background:var(--primary);color:#fff;font-size:9.5px;font-weight:700;padding:8px 12px;border-radius:9px;white-space:nowrap}
+
+  /* footer */
+  .m-foot{
+    margin-top:20px;background:#0B1220;color:#8A96AC;padding:20px 18px 16px;
+  }
+  .m-foot-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .m-foot .m-brand b{color:#fff;font-size:16px}
+  .m-foot .m-brand small{color:#64748B}
+  .m-foot .m-logo{width:30px;height:30px;border-radius:9px}
+  .m-foot .m-logo .icon{width:16px;height:16px}
+  .m-soc{display:flex;gap:6px}
+  .m-soc span{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.07);display:grid;place-items:center;color:#CBD5E1}
+  .m-soc .icon{width:13px;height:13px}
+  .m-foot p{margin:0 0 12px;font-size:9px;line-height:1.9;color:#7C879D}
+  .m-pays{display:flex;gap:5px;flex-wrap:wrap}
+  .m-pays span{height:20px;padding:0 7px;border-radius:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;font-size:7.5px;font-weight:800;color:#CBD5E1;letter-spacing:.3px}
+  .m-copy{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:8.5px;color:#5B6B85;text-align:center}
+
+  /* bottom nav */
+  .m-nav{
+    display:flex;align-items:center;justify-content:space-around;
+    background:#fff;border-top:1px solid var(--border);padding:9px 10px 14px;
+  }
+  .m-nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8.5px;font-weight:700;color:#9AA1AE;position:relative}
+  .m-nav-item .icon{width:21px;height:21px}
+  .m-nav-item.active{color:var(--primary)}
+  .m-nav-item .mini{
+    position:absolute;top:-3px;inset-inline-end:-2px;min-width:14px;height:14px;padding:0 3px;
+    background:var(--danger);color:#fff;border-radius:7px;font-size:8px;font-weight:800;display:grid;place-items:center;border:1.5px solid #fff
+  }
+  .home-bar{height:5px;width:120px;border-radius:3px;background:#111827;margin:0 auto 7px;opacity:.85}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6.5 8h11l1.1 12.2a1 1 0 0 1-1 1.1H6.4a1 1 0 0 1-1-1.1L6.5 8Z"/><path d="M9 8V6.2A3 3 0 0 1 12 3a3 3 0 0 1 3 3.2V8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.6 16.6 4.4 4.4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.6-4 3.7-6 7.5-6s6.9 2 7.5 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4.8 16.2 3.1 11.9A5.2 5.2 0 0 1 12 6.3a5.2 5.2 0 0 1 8.9 5.6C19.2 16.2 12 20.5 12 20.5Z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.1l2.3 11.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v11H2z"/><path d="M13 9h4.5l3.5 4v4h-8"/><circle cx="6.5" cy="18.5" r="1.7"/><circle cx="17.5" cy="18.5" r="1.7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 19.5 6v5.8c0 4.4-3 7.6-7.5 9.4-4.5-1.8-7.5-5-7.5-9.4V6L12 2.8Z"/><path d="m9 12 2 2 4-4.2"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="3.4"/><path d="M9 6.5V3.5h6v3M9 17.5v3h6v-3"/><path d="M12 10v2.4l1.6 1"/></symbol>
+    <symbol id="i-sneaker" viewBox="0 0 24 24"><path d="M2.5 17.5h18.6a1 1 0 0 0 .9-1.3c-.6-2.2-2.7-3.2-4.8-3.5l-2.1-.3-2-2.2H7.4L2.5 14v3.5Z"/><path d="M2.5 17.5h18.8"/></symbol>
+    <symbol id="i-bag2" viewBox="0 0 24 24"><path d="M5.6 8.5h12.8l.9 11.2a1 1 0 0 1-1 1.1H5.7a1 1 0 0 1-1-1.1L5.6 8.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+    <symbol id="i-perfume" viewBox="0 0 24 24"><rect x="7.5" y="10" width="9" height="11" rx="2.2"/><path d="M10 10V6.5h4V10M9.5 4.2h5"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="10.5" rx="1.6"/><path d="M2 19.5h20"/></symbol>
+    <symbol id="i-glasses" viewBox="0 0 24 24"><circle cx="6.5" cy="14" r="3.2"/><circle cx="17.5" cy="14" r="3.2"/><path d="M9.7 14c.7-1 1.3-1.4 2.3-1.4s1.6.4 2.3 1.4M3.3 14 2 10.5h3M20.7 14 22 10.5h-3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.4"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8 7l1.4-2.5h5.2L16 7"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="m8.5 3.5 3.5 2 3.5-2 4.5 4-2.8 2.4V20.5H6.8V9.9L4 7.5l4.5-4Z"/></symbol>
+    <symbol id="i-chair" viewBox="0 0 24 24"><path d="M6 12V4.5h12V12M4 12h16v6H4zM6.5 18v3M17.5 18v3"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.2"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16" cy="11" r=".9"/><circle cx="18.3" cy="13.3" r=".9"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.8" y="5" width="18.4" height="14" rx="2.2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14.5 8.5H17V5h-2.5A4.5 4.5 0 0 0 10 9.5V12H7.5v3.5H10V22h3.5v-6.5H16l.5-3.5h-3V9.5a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.8 8.2c.3-.6.7-.6 1-.6h.6c.2 0 .5 0 .7.6l.7 1.6c.1.3 0 .5-.2.7l-.5.6c-.2.2-.3.4-.1.7.5.8 1.2 1.5 2.1 2 .3.2.5.1.7-.1l.6-.6c.2-.2.4-.3.7-.2l1.6.7c.5.2.5.4.5.6v.6c0 .3 0 .7-.6 1a2.6 2.6 0 0 1-2.4.4c-1.3-.3-3.1-1.3-4.5-2.7S7.2 10.8 7 9.7a2.6 2.6 0 0 1 1.8-1.5Z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 10.5 8.5-7 8.5 7V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1v-9.5Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  </defs>
+</svg>
+
+<div class="caption">
+  <b>الصفحة الرئيسية — نسخة الموبايل</b>
+  <span>MOBILE HOMEPAGE · 390PX</span>
+</div>
+
+<div class="phone">
+  <div class="screen">
+
+    <!-- header -->
+    <header class="m-header">
+      <div class="m-header-top">
+        <div class="m-head-actions">
+          <button class="m-round" aria-label="القائمة"><svg class="icon"><use href="#i-menu"/></svg></button>
+        </div>
+        <a class="m-brand" href="#">
+          <span class="m-logo"><svg class="icon"><use href="#i-bag"/></svg></span>
+          <span><b>سوقلي</b><small>SOUQLY</small></span>
+        </a>
+        <div class="m-head-actions">
+          <button class="m-round m-cart" aria-label="السلة">
+            <svg class="icon"><use href="#i-cart"/></svg>
+            <span class="m-badge">3</span>
+          </button>
+        </div>
+      </div>
+      <div class="m-search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input type="text" placeholder="ابحث عن منتج أو ماركة...">
+        <button class="m-filter" aria-label="فلترة"><svg class="icon"><use href="#i-sliders"/></svg></button>
+      </div>
+    </header>
+
+    <div class="m-body">
+      <!-- hero -->
+      <div class="m-hero">
+        <span class="m-disc">-30%</span>
+        <span class="m-hero-tag"><svg class="icon"><use href="#i-spark"/></svg> تشكيلة 2026</span>
+        <h1>كل ما تحتاجه<br><em>في مكان واحد</em></h1>
+        <p>آلاف المنتجات من أفضل البائعين مع توصيل سريع.</p>
+        <a href="#" class="cta">تسوّق الآن <svg class="icon"><use href="#i-arrow-left"/></svg></a>
+        <div class="m-hero-img">
+          <div class="fallback"><svg class="icon"><use href="#i-headphones"/></svg></div>
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" alt="سماعات" onload="this.classList.add('loaded')" referrerpolicy="no-referrer">
+        </div>
+      </div>
+
+      <!-- trust -->
+      <div class="m-trust">
+        <div class="m-trust-item"><svg class="icon"><use href="#i-truck"/></svg><span><b>شحن مجاني</b><small>فوق 500 ج.م</small></span></div>
+        <div class="m-trust-item"><svg class="icon"><use href="#i-shield"/></svg><span><b>دفع آمن</b><small>100% مشفّر</small></span></div>
+      </div>
+
+      <!-- categories -->
+      <div class="m-sec-head">
+        <h2>تسوّق حسب القسم</h2>
+        <a href="#">الكل <svg class="icon"><use href="#i-arrow-left"/></svg></a>
+      </div>
+      <div class="m-cats">
+        <a class="m-cat" href="#"><span class="ic" style="background:#EEF2FF;color:#4F46E5"><svg class="icon"><use href="#i-laptop"/></svg></span><b>إلكترونيات</b></a>
+        <a class="m-cat" href="#"><span class="ic" style="background:#FDF2F8;color:#DB2777"><svg class="icon"><use href="#i-shirt"/></svg></span><b>أزياء</b></a>
+        <a class="m-cat" href="#"><span class="ic" style="background:#FFF7ED;color:#EA580C"><svg class="icon"><use href="#i-chair"/></svg></span><b>منزل</b></a>
+        <a class="m-cat" href="#"><span class="ic" style="background:#F5F3FF;color:#7C3AED"><svg class="icon"><use href="#i-perfume"/></svg></span><b>جمال</b></a>
+        <a class="m-cat" href="#"><span class="ic" style="background:#ECFDF5;color:#059669"><svg class="icon"><use href="#i-sneaker"/></svg></span><b>رياضة</b></a>
+      </div>
+
+      <!-- deals -->
+      <div class="m-sec-head">
+        <h2>عروض اليوم</h2>
+        <a href="#">عرض الكل <svg class="icon"><use href="#i-arrow-left"/></svg></a>
+      </div>
+      <div class="m-deals">
+        <article class="m-deal">
+          <div class="m-media" style="background:linear-gradient(145deg,#EEF2FF,#E0E7FF)">
+            <svg class="icon ph" style="color:#6366F1"><use href="#i-headphones"/></svg>
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=420&q=75" alt="" onload="this.classList.add('loaded')" referrerpolicy="no-referrer">
+            <span class="m-badge">-30%</span>
+            <button class="m-fav"><svg class="icon"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="m-info">
+            <span class="m-count">⏱ 02:14:36</span>
+            <h3 class="m-title">سماعات لاسلكية Pro</h3>
+            <div class="m-price"><b>1,250 <span>ج.م</span></b><button class="m-add"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+          </div>
+        </article>
+        <article class="m-deal">
+          <div class="m-media" style="background:linear-gradient(145deg,#F5F3FF,#EDE9FE)">
+            <svg class="icon ph" style="color:#8B5CF6"><use href="#i-watch"/></svg>
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=420&q=75" alt="" onload="this.classList.add('loaded')" referrerpolicy="no-referrer">
+            <span class="m-badge">-17%</span>
+            <button class="m-fav"><svg class="icon"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="m-info">
+            <span class="m-count">⏱ 02:14:36</span>
+            <h3 class="m-title">ساعة ذكية Series 8</h3>
+            <div class="m-price"><b>2,499 <span>ج.م</span></b><button class="m-add"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- promo -->
+      <div class="m-promo">
+        <small><svg class="icon"><use href="#i-spark"/></svg> عروض نهاية الأسبوع</small>
+        <h3>خصم يصل إلى <em>40%</em> على الإلكترونيات</h3>
+        <p>العرض ساري لفترة محدودة — لا تفوّته.</p>
+        <a href="#">تسوّق العرض <svg class="icon"><use href="#i-arrow-left"/></svg></a>
+      </div>
+
+      <!-- new arrivals -->
+      <div class="m-sec-head">
+        <h2>وصل حديثًا</h2>
+        <a href="#">عرض الكل <svg class="icon"><use href="#i-arrow-left"/></svg></a>
+      </div>
+      <div class="m-grid">
+        <article class="m-card">
+          <div class="m-media" style="background:linear-gradient(145deg,#FDF2F8,#FCE7F3)">
+            <svg class="icon ph" style="color:#EC4899"><use href="#i-perfume"/></svg>
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=380&q=75" alt="" onload="this.classList.add('loaded')" referrerpolicy="no-referrer">
+            <span class="m-badge new">جديد</span>
+            <button class="m-fav"><svg class="icon"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="m-info">
+            <span class="m-vendor">Beauty Lab</span>
+            <h3 class="m-title">عطر Noir الفاخر — 100 مل</h3>
+            <div class="m-rate"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><small>4.9</small></div>
+            <div class="m-price"><b>1,450 <span>ج.م</span></b><button class="m-add"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+          </div>
+        </article>
+        <article class="m-card">
+          <div class="m-media" style="background:linear-gradient(145deg,#F8FAFC,#E2E8F0)">
+            <svg class="icon ph" style="color:#64748B"><use href="#i-laptop"/></svg>
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=380&q=75" alt="" onload="this.classList.add('loaded')" referrerpolicy="no-referrer">
+            <span class="m-badge new">جديد</span>
+            <button class="m-fav"><svg class="icon"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="m-info">
+            <span class="m-vendor">Tech Store</span>
+            <h3 class="m-title">لابتوب UltraBook 14 بوصة</h3>
+            <div class="m-rate"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><small>4.7</small></div>
+            <div class="m-price"><b>18,999 <span>ج.م</span></b><button class="m-add"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+          </div>
+        </article>
+        <article class="m-card">
+          <div class="m-media" style="background:linear-gradient(145deg,#FFF7ED,#FFEDD5)">
+            <svg class="icon ph" style="color:#F59E0B"><use href="#i-glasses"/></svg>
+            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=380&q=75" alt="" onload="this.classList.add('loaded')" referrerpolicy="no-referrer">
+            <span class="m-badge new">جديد</span>
+            <button class="m-fav"><svg class="icon"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="m-info">
+            <span class="m-vendor">Style House</span>
+            <h3 class="m-title">نظارة شمسية Classic UV400</h3>
+            <div class="m-rate"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><small>4.4</small></div>
+            <div class="m-price"><b>599 <span>ج.م</span></b><button class="m-add"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+          </div>
+        </article>
+        <article class="m-card">
+          <div class="m-media" style="background:linear-gradient(145deg,#ECFDF5,#D1FAE5)">
+            <svg class="icon ph" style="color:#10B981"><use href="#i-camera"/></svg>
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=380&q=75" alt="" onload="this.classList.add('loaded')" referrerpolicy="no-referrer">
+            <span class="m-badge new">جديد</span>
+            <button class="m-fav"><svg class="icon"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="m-info">
+            <span class="m-vendor">Photo Pro</span>
+            <h3 class="m-title">كاميرا Mirrorless 24MP</h3>
+            <div class="m-rate"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><small>4.8</small></div>
+            <div class="m-price"><b>24,500 <span>ج.م</span></b><button class="m-add"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- newsletter -->
+      <div class="m-news">
+        <span class="ic"><svg class="icon"><use href="#i-mail"/></svg></span>
+        <span><b>اشترك في النشرة</b><small>عروض حصرية كل أسبوع</small></span>
+        <button>اشترك</button>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div class="m-foot">
+      <div class="m-foot-top">
+        <a class="m-brand" href="#">
+          <span class="m-logo"><svg class="icon"><use href="#i-bag"/></svg></span>
+          <span><b>سوقلي</b><small>SOUQLY</small></span>
+        </a>
+        <div class="m-soc">
+          <span><svg class="icon"><use href="#i-facebook"/></svg></span>
+          <span><svg class="icon"><use href="#i-instagram"/></svg></span>
+          <span><svg class="icon"><use href="#i-whatsapp"/></svg></span>
+        </div>
+      </div>
+      <p>منصة تسوق تجمع أفضل البائعين — منتجات أصلية وتوصيل سريع.</p>
+      <div class="m-pays">
+        <span>PAYMOB</span><span>VISA</span><span>MASTERCARD</span><span>MEEZA</span>
+      </div>
+      <div class="m-copy">© 2026 سوقلي — جميع الحقوق محفوظة</div>
+    </div>
+
+    <!-- bottom nav -->
+    <nav class="m-nav">
+      <a class="m-nav-item active" href="#"><svg class="icon"><use href="#i-home"/></svg>الرئيسية</a>
+      <a class="m-nav-item" href="#"><svg class="icon"><use href="#i-grid"/></svg>الأقسام</a>
+      <a class="m-nav-item" href="#"><svg class="icon"><use href="#i-cart"/></svg>السلة<span class="mini">3</span></a>
+      <a class="m-nav-item" href="#"><svg class="icon"><use href="#i-user"/></svg>حسابي</a>
+    </nav>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<?php
+
+use App\Http\Controllers\Controller;
+use App\Http\Controllers\Dashboard\AuthenticationController;
+use App\Http\Controllers\Dashboard\CategoryController;
+use App\Http\Controllers\Dashboard\HomeController;
+use App\Http\Controllers\Dashboard\NotificationController;
+use App\Http\Controllers\Dashboard\OrderController;
+use App\Http\Controllers\Dashboard\PaymentController;
+use App\Http\Controllers\Dashboard\ProductController;
+use App\Http\Controllers\Dashboard\RefundController;
+use App\Http\Controllers\Dashboard\ProfileController;
+use App\Http\Controllers\Dashboard\RoleController;
+use App\Http\Controllers\Dashboard\SettingController;
+use App\Http\Controllers\Dashboard\UserController;
+use App\Http\Controllers\Dashboard\VendorController;
+use App\Models\Setting;
+use Illuminate\Support\Facades\Route;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+// date_default_timezone_set(Setting::first()->time_zone);
+Route::group(
+    [
+        'prefix' => LaravelLocalization::setLocale(),
+        'middleware' => [ 'localeSessionRedirect', 'localizationRedirect', 'localeViewPath' ]
+    ], function(){
+
+        Route::group(['prefix' => 'dashboard', 'as'=>'dashboard.'], function(){
+            Route::get('/login', [AuthenticationController::class, 'loginView'])->name('adminlogin')->middleware('guest:user');
+            Route::post('/login', [AuthenticationController::class, 'login'])->middleware('guest:user');
+
+            Route::post('/summernote_upload_image', [Controller::class, 'summernote_upload_image'])->name('summernote_upload_image');
+        
+            Route::group(['middleware' => 'auth:user'], function () {
+                Route::get('/logout', [AuthenticationController::class, 'logout'])->name('logout');
+
+                Route::group(['middleware' => 'vendor.active'], function () {
+                Route::get('/', [HomeController::class, 'index'])->name('home');
+
+                Route::group(['prefix' => 'notifications', 'as' => 'notifications.'], function () {
+                    Route::get('/', [NotificationController::class, 'index'])->name('index');
+                    Route::get('/feed', [NotificationController::class, 'feed'])->name('feed');
+                    Route::post('/read-all', [NotificationController::class, 'readAll'])->name('readAll');
+                    Route::get('{id}/read', [NotificationController::class, 'read'])->name('read');
+                });
+        
+                Route::group(['prefix' => 'users', 'as'=>'users.'],function(){
+                    Route::get('/', [UserController::class, 'index'])->name('index');
+                    Route::get('/create', [UserController::class, 'create'])->name('create');
+                    Route::post('/create', [UserController::class, 'store'])->name('store');
+                    Route::get('{id}/edit', [UserController::class, 'edit'])->name('edit');
+                    Route::post('{id}/edit', [UserController::class, 'update'])->name('update');
+                    Route::get('{id}/destroy', [UserController::class, 'destroy'])->name('destroy');
+                    Route::get('{id}/activity-logs', [UserController::class, 'activity_logs'])->name('activityLogs');
+                    Route::get('/export', [UserController::class, 'export'])->name('export');
+
+                });
+            
+                Route::group(['prefix' => 'roles', 'as'=>'roles.'],function(){
+                    Route::get('/', [RoleController::class, 'index'])->name('index');
+                    Route::get('/create', [RoleController::class, 'create'])->name('create');
+                    Route::post('/create', [RoleController::class, 'store'])->name('store');
+                    Route::get('{id}/edit', [RoleController::class, 'edit'])->name('edit');
+                    Route::post('{id}/edit', [RoleController::class, 'update'])->name('update');
+                    Route::get('{id}/destroy', [RoleController::class, 'destroy'])->name('destroy');
+                });
+
+                Route::group(['prefix' => 'categories', 'as'=>'categories.'],function(){
+                    Route::get('/', [CategoryController::class, 'index'])->name('index');
+                    Route::get('/create', [CategoryController::class, 'create'])->name('create');
+                    Route::post('/create', [CategoryController::class, 'store'])->name('store');
+                    Route::get('{id}/edit', [CategoryController::class, 'edit'])->name('edit');
+                    Route::post('{id}/edit', [CategoryController::class, 'update'])->name('update');
+                    Route::get('{id}/destroy', [CategoryController::class, 'destroy'])->name('destroy');
+                });
+
+                Route::group(['prefix' => 'vendors', 'as'=>'vendors.'],function(){
+                    Route::get('/', [VendorController::class, 'index'])->name('index');
+                    Route::get('/create', [VendorController::class, 'create'])->name('create');
+                    Route::post('/create', [VendorController::class, 'store'])->name('store');
+                    Route::get('{id}/edit', [VendorController::class, 'edit'])->name('edit');
+                    Route::post('{id}/edit', [VendorController::class, 'update'])->name('update');
+                    Route::get('{id}/destroy', [VendorController::class, 'destroy'])->name('destroy');
+                });
+
+                Route::group(['prefix' => 'products', 'as'=>'products.'],function(){
+                    Route::get('/', [ProductController::class, 'index'])->name('index');
+                    Route::get('/create', [ProductController::class, 'create'])->name('create');
+                    Route::post('/create', [ProductController::class, 'store'])->name('store');
+                    Route::get('/import', [ProductController::class, 'importView'])->name('import');
+                    Route::post('/import', [ProductController::class, 'import'])->name('import.store');
+                    Route::get('/import/template', [ProductController::class, 'importTemplate'])->name('import.template');
+                    Route::get('/images', [ProductController::class, 'imageUploadView'])->name('images');
+                    Route::post('/images', [ProductController::class, 'uploadImages'])->name('images.store');
+                    Route::get('{id}/edit', [ProductController::class, 'edit'])->name('edit');
+                    Route::post('{id}/edit', [ProductController::class, 'update'])->name('update');
+                    Route::get('{id}/destroy', [ProductController::class, 'destroy'])->name('destroy');
+                    Route::get('{id}', [ProductController::class, 'show'])->name('show');
+                });
+
+                Route::group(['prefix' => 'orders', 'as'=>'orders.'],function(){
+                    Route::get('/', [OrderController::class, 'index'])->name('index');
+                    Route::get('{id}', [OrderController::class, 'show'])->name('show');
+                    Route::post('{id}/status', [OrderController::class, 'updateStatus'])->name('updateStatus');
+                });
+
+                Route::group(['prefix' => 'payments', 'as'=>'payments.'],function(){
+                    Route::get('/', [PaymentController::class, 'index'])->name('index');
+                    Route::get('{id}', [PaymentController::class, 'show'])->name('show');
+                    Route::post('{id}/refund', [PaymentController::class, 'refund'])->name('refund');
+                    Route::post('{id}/sync', [PaymentController::class, 'sync'])->name('sync');
+                });
+
+                Route::group(['prefix' => 'refunds', 'as'=>'refunds.'],function(){
+                    Route::get('/', [RefundController::class, 'index'])->name('index');
+                });
+
+                Route::group(['prefix' => 'settings', 'as'=>'settings.'],function(){
+                    Route::get('/edit', [SettingController::class, 'edit'])->name('edit');
+                    Route::post('/edit', [SettingController::class, 'update'])->name('update');
+                });
+
+                Route::group(['prefix' => 'profile', 'as'=>'profile.'],function(){
+                    Route::get('/', [ProfileController::class, 'edit'])->name('edit');
+                    Route::post('/', [ProfileController::class, 'update'])->name('update');
+                });
+
+                Route::post('/update_image', [ProfileController::class, 'update_image'])->name('upload.image');
+                });
+            });
+        });
+
+        Route::get('/test-pop-up', [HomeController::class, 'testPopUp'])->name('testPopUp');
+        Route::get('/delete-popup', [HomeController::class, 'DeletePopup'])->name('DeletePopup');
+
+});
