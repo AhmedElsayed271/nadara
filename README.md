@@ -299,10 +299,6 @@ Protected endpoints require a valid JWT token.
 GitHub: [@AhmedElsayed271](https://github.com/AhmedElsayed271)
 
 
-**Ahmed Maher**
-
-GitHub: [@ahmedmaher179200 ](https://github.com/ahmedmaher179200)
-
 **Islam Hamdy**
 
 GitHub: [@Islam412 ](https://github.com/Islam412)
